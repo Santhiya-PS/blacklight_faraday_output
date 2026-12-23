@@ -1,0 +1,84 @@
+# General parameters
+model_type  = formula  # type of model (simulation, formula)
+num_threads = 4        # number of threads to use in parallel
+
+# Output parameters
+output_format = npz                         # format of output file (npz, npy, raw)
+output_file   = output/example_formula.npz  # file to be (over)written with output data
+output_camera = false                       # flag for saving camera details
+
+# Checkpoint parameters
+checkpoint_geodesic_save = false  # flag indicating geodesics should be saved
+checkpoint_geodesic_load = false  # flag indicating geodesics should be loaded
+
+# Formula parameters
+formula_mass  = 6.0e11   # black hole mass in cm
+formula_spin  = 0.9      # dimensionless black hole spin
+formula_r0    = 10.0     # radial scale parameter in gravitational units
+formula_h     = 0.0      # scale height parameter in gravitational units
+formula_l0    = 0.0      # angular momentum parameter l_0
+formula_q     = 0.5      # angular momentum index
+formula_nup   = 2.3e11   # pivotal frequency nu_p in Hz
+formula_cn0   = 3.0e-18  # emissivity amplitude parameter C * n_0 in erg/cm^3.s.sr.Hz
+formula_alpha = -3.0     # emissivity index
+formula_a     = 0.0      # source amplitude parameter A in cm^2.s.sr.Hz/erg
+formula_beta  = 2.5      # source index
+
+# Camera parameters
+camera_type       = plane                  # type of camera (plane, pinhole)
+camera_r          = 25.0                 # KS radial coordinate r in gravitational units
+camera_th         = 60.0                   # KS polar coordinate theta in degrees (0/180 for N/S)
+camera_ph         = 0.0                    # KS azimuthal coordinate phi in degrees
+camera_urn        = 0.0019980065868325484  # contravariant KS normal r-velocity
+camera_uthn       = 0.0                    # contravariant KS normal theta-velocity (using radians)
+camera_uphn       = 0.0                    # contravariant KS normal ph-velocity (using radians)
+camera_k_r        = 1.0                    # covariant KS r-momentum of photons
+camera_k_th       = 0.0                    # covariant KS theta-momentum of photons (using radians)
+camera_k_ph       = 0.0                    # covariant KS phi-momentum of photons (using radians)
+camera_rotation   = 0.0                    # rotation of camera in degrees (0/90 for north up/left)
+camera_width      = 30.0                   # full width of image in gravitational units
+camera_resolution = 128                    # number of pixels per side
+
+# Ray-tracing parameters
+ray_flat        = false     # flag indicating ray tracing should assume flat spacetime
+ray_terminate   = additive  # termination condition (photon, multiplicative, additive)
+ray_factor      = 5.0e-4    # constant for terminate (only used for ray_terminate != photon)
+ray_integrator  = dp        # time integrator for geodesics (dp, rk4, rk2)
+ray_step        = 0.01      # step size control relative to radial coordinate
+ray_max_steps   = 7000      # maximum number of steps allowed for each geodesic
+ray_max_retries = 20        # maximum number of times a step can fail (dp)
+ray_tol_abs     = 1.0e-8    # absolute tolerance for taking full steps (dp)
+ray_tol_rel     = 1.0e-8    # relative tolerance for taking full steps (dp)
+
+# Image parameters
+image_light           = true    # flag indicating real image of radiation should be produced
+image_num_frequencies = 1       # number of observation frequencies
+image_frequency       = 2.3e11  # frequency in Hz if image_frequency_num = 1
+image_normalization   = camera  # frequency location (camera [w/ velocity], infinity [rest])
+image_time            = false   # flag for producing image of geodesic times
+image_length          = false   # flag for producing image of geodesic lengths
+image_lambda          = false   # flag for producing image of affine path lengths
+image_emission        = false   # flag for producing image of emission coefficients
+image_tau             = false   # flag for producing image of optical depths
+image_lambda_ave      = false   # flag for producing lambda-averaged images
+image_emission_ave    = false   # flag for producing emission-averaged images
+image_tau_int         = false   # flag for producing tau-integrated images
+image_crossings       = false   # flag for counting plane crossings of geodesics
+
+# Rendering parameters
+render_num_images = 0  # number of false-color renderings
+
+# Adaptive parameters
+adaptive_max_level = 0  # maximum number of adaptive levels beyond root
+
+# Cut parameters
+cut_omit_near      = false  # flag indicating plasma in near half of domain is ignored
+cut_omit_far       = false  # flag indicating plasma in far half of domain is ignored
+cut_omit_in        = -1.0   # if nonneg., radius inside of which plasma is ignored
+cut_omit_out       = -1.0   # if nonneg., radius outside of which plasma is ignored
+cut_midplane_theta = 0.0    # if nonzero, degrees off midplane within which plasma is kept
+cut_midplane_z     = 0.0    # if nonzero, distance off midplane within which plasma is kept
+cut_plane          = false  # flag for domain being excluded beyond a certain plane
+
+# Fallback parameters
+fallback_nan = true  # flag indicating any fallback should result in NaN for that ray
